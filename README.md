@@ -49,3 +49,23 @@ Need to override a rule for a specific repo? Add it after `extends`:
 
 - This repo is **public** so Renovate can resolve it without a token from any repo (public or private) in the org.
 - No secrets here — only Renovate policy.
+
+## Named presets
+
+### `storefront`
+
+For storefront apps that consume `@asteby/*` packages. Extend it after the base preset:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>asteby/renovate-config",
+    "github>asteby/renovate-config:storefront"
+  ]
+}
+```
+
+- One grouped PR (`asteby platform`) for every `@asteby/*` npm package.
+- `@asteby/*` minors and majors are never auto-merged (a 0.x minor can break); patches inherit the base automerge.
+- Side effect to know: the base preset's universal singularity rule still auto-merges every non-`@asteby/*` update (react, vite, actions, docker majors included) and security alerts. A store that wants to opt out overrides it in its own `packageRules` after `extends`.

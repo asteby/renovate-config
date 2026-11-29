@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in preset for storefront apps (store-* and local) that consume @asteby/* packages. Extend it AFTER the base preset: [\"github>asteby/renovate-config\", \"github>asteby/renovate-config:storefront\"]. Groups every @asteby/* npm package in one PR and keeps minors/majors for human review (a 0.x minor can break); patches inherit the base automerge.",
+  "packageRules": [
+    {
+      "description": "Every @asteby/* npm package (storefront, storefront-react, kit, metacore-*) in a single grouped PR.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@asteby/**"],
+      "groupName": "asteby platform",
+      "groupSlug": "asteby-platform",
+      "labels": ["dependencies", "asteby"]
+    },
+    {
+      "description": "No automerge of @asteby/* minors or majors: in 0.x a minor can break, so parity CI and a person decide. Only patches inherit the base automerge.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@asteby/**"],
+      "matchUpdateTypes": ["minor", "major"],
+      "automerge": false
+    }
+  ]
+}
